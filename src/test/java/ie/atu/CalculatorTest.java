@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CalculatorTest {
     Calculator calc;
@@ -38,6 +39,31 @@ public class CalculatorTest {
         assertEquals(4, calc.divide(16,4));
     }
 
+    @Test
+    public void testAdd_Fail()
+    {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.add(Integer.MAX_VALUE, 1));
+        assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
+    }
 
+    @Test
+    public void testSubtract_Fail()
+    {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.subtract(Integer.MIN_VALUE, 1));
+        assertEquals("Number cannot be less than or equal to Integer.MIN_VALUE", ex.getMessage());
+    }
 
+    @Test
+    public void testMultiply_Fail()
+    {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+        assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
+    }
+
+    @Test
+    public void testDivide_Fail()
+    {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MAX_VALUE, 0));
+        assertEquals("Number cannot divide by 0", ex.getMessage());
+    }
 }
