@@ -32,6 +32,12 @@ public class CalculatorTest {
         assertEquals(21, calc.multiply(7,3));
     }
 
+    @Test
+    public void testDivide_Successs()
+    {
+        assertEquals(4, calc.divide(16,4));
+    }
+
 
 
 }
