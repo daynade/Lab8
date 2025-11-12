@@ -26,4 +26,12 @@ public class CalculatorTest {
         assertEquals(7, calc.subtract(10,3));
     }
 
+    @Test
+    public void testMultiply_Successs()
+    {
+        assertEquals(21, calc.multiply(7,3));
+    }
+
+
+
 }
