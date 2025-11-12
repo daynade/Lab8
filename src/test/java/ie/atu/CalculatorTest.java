@@ -42,6 +42,7 @@ public class CalculatorTest {
     @Test
     public void testAdd_Fail()
     {
+        //test that adding a number to Integer.MAX_VALUE throws an ArithmeticException
         Exception ex = assertThrows(ArithmeticException.class, () -> calc.add(Integer.MAX_VALUE, 1));
         assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
     }
@@ -49,6 +50,7 @@ public class CalculatorTest {
     @Test
     public void testSubtract_Fail()
     {
+        //test that subtracting a number from Integer.MIN_VALUE throws an ArithmeticException
         Exception ex = assertThrows(ArithmeticException.class, () -> calc.subtract(Integer.MIN_VALUE, 1));
         assertEquals("Number cannot be less than or equal to Integer.MIN_VALUE", ex.getMessage());
     }
@@ -56,6 +58,7 @@ public class CalculatorTest {
     @Test
     public void testMultiply_Fail()
     {
+        //test that multiplying an integer greater than 1 by Integer.MAX_VALUE throws an ArithmeticException
         Exception ex = assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
         assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
     }
@@ -63,6 +66,7 @@ public class CalculatorTest {
     @Test
     public void testDivide_Fail()
     {
+        //test that dividing 0 by Integer.MAX_VALUE throws an ArithmeticException
         Exception ex = assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MAX_VALUE, 0));
         assertEquals("Number cannot divide by 0", ex.getMessage());
     }
